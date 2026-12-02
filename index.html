@@ -2,30 +2,66 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-
-    <title>Byli jste podvedeni Liox Designers s.r.o.?</title>
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6J714E43TZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    
-      gtag('config', 'G-6J714E43TZ');
-    </script>
+    <title>Did you know?</title>
+    <style>
+        html, body { height: 100%; margin: 0; }
+        body {
+            background: #000;
+            color: #e8e8e8;
+            font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+        main { max-width: 640px; }
+        .label { color: #5f5; font-size: 14px; margin: 0 0 16px; }
+        #fact { font-size: 22px; line-height: 1.5; margin: 0; }
+        #fact::after { content: "_"; animation: blink 1s steps(1) infinite; color: #5f5; }
+        @keyframes blink { 50% { opacity: 0; } }
+        button {
+            margin-top: 32px; background: none; border: 1px solid #333; color: #888;
+            font: inherit; font-size: 13px; padding: 8px 14px; cursor: pointer;
+        }
+        button:hover { border-color: #5f5; color: #5f5; }
+    </style>
 </head>
-<body style="background: #f6f6f6;padding: 20px 0;margin: 0;font-family: Arial;font-size: 15px;">
-    <article style="max-width: 640px;margin: 0 auto;">
-        <div style="padding: 0 20px;line-height: 150%;">
-            <p>Společnost <strong>Liox Designers s.r.o.</strong> a její jednatel pan <strong>Patrik Vida</strong> jsou vyšetřováni PČR pro podezření z podvodu a krádeže.</p>
-            <p>Máte-li podezření, že jste se stali obětí podvodu/krádeže, to nejlepší co můžete udělat, je navštívit jakoukoliv pobočku Policie ČR s podklady (výpis platby z účtu, e-mail s objednávkou), nahlásit číslo spisu <code style="font-weight: bold;">KRPT-99630/TČ-2024-070415</code> a přidat se na seznam již existujících poškozených.<br>Zabere to pouze pár minut.</p>
-            <p style="margin-top: 35px;">Prosím, nedovolte, aby byli slušní lidé okrádáni!</p>
-        </div>
-    </article>
+<body>
+    <main>
+        <p class="label">$ cat /dev/random-fact</p>
+        <p id="fact">Wombats poop cubes. Nobody is entirely sure why they bother, but the cubes don't roll away.</p>
+        <button type="button" id="next">another one</button>
+    </main>
+    <script>
+        const facts = [
+            "Wombats poop cubes. Nobody is entirely sure why they bother, but the cubes don't roll away.",
+            "Scotland's national animal is the unicorn. Officially. On purpose.",
+            "In Switzerland it is illegal to own just one guinea pig. They get lonely, and the law agrees.",
+            "Octopuses have three hearts. Two of them stop beating when the octopus swims, which is why it would rather crawl.",
+            "A group of flamingos is called a flamboyance.",
+            "Bananas are berries. Strawberries are not. Botany does what it wants.",
+            "An ostrich's eye is bigger than its brain.",
+            "A shrimp's heart is in its head.",
+            "The Eiffel Tower grows up to 15 cm taller in summer, because the iron expands in the heat.",
+            "Oxford University is older than the Aztec Empire.",
+            "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid of Giza.",
+            "The word \"robot\" is Czech. Josef Čapek came up with it for his brother Karel's 1920 play R.U.R.",
+            "Sea otters hold hands while they sleep so they don't drift apart.",
+            "Honey doesn't really go off. Archaeologists have found pots of it in Egyptian tombs that were still edible."
+        ];
+        const el = document.getElementById("fact");
+        let last = -1;
+        function show() {
+            let i;
+            do { i = Math.floor(Math.random() * facts.length); } while (i === last);
+            last = i;
+            el.textContent = facts[i];
+        }
+        document.getElementById("next").addEventListener("click", show);
+        show();
+    </script>
 </body>
 </html>
